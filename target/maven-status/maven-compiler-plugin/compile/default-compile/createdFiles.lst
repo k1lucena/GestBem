@@ -1,0 +1,4 @@
+com\k1lucena\gestbem\resources\JakartaEE11Resource.class
+com\k1lucena\gestbem\JakartaRestConfiguration.class
+com\k1lucena\gestbem\model\Bem.class
+com\k1lucena\gestbem\model\TipoProduto.class

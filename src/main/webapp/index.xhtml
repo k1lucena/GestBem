@@ -1,0 +1,135 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>GestBem - Sistema de Gestão de Controle de Bens</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+        <link href="css/index.css" rel="stylesheet"/>
+        <link rel="icon" href="assets/icons8-nintendo-gamecube.ico"/>
+
+    </h:head>
+    <h:body>
+        <div class="header">
+            <div class="header-content">
+                <h:link outcome="index" class="logo">
+                    <i class="pi pi-box"></i>
+                    <span>GestBem</span>
+                </h:link>
+                <div class="nav-menu">
+                    <h:link outcome="index" value="Início"/>
+                    <h:link outcome="bens" value="Bens"/>
+                    <h:link outcome="tipos-produto" value="Tipos"/>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero-section">
+                <h1 class="hero-title">Sistema de Gestão de Controle de Bens</h1>
+                <p class="hero-subtitle">
+                    Gerencie seus bens patrimoniais de forma eficiente, moderna e organizada. 
+                    Controle depreciações, tipos de produtos e mantenha seu inventário sempre atualizado.
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">#{bemBean.totalBens}</div>
+                        <div class="stat-label">Total de Bens</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">#{tipoBean.totalTipos}</div>
+                        <div class="stat-label">Tipos Cadastrados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">
+                            <h:outputText value="#{bemBean.valorTotalPatrimonio}">
+                                <f:convertNumber type="currency" currencySymbol="R$ " maxFractionDigits="0"/>
+                            </h:outputText>
+                        </div>
+                        <div class="stat-label">Valor Total</div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="pi pi-chart-line"></i>
+                        </div>
+                        <div class="feature-title">Cálculo de Depreciação</div>
+                        <div class="feature-description">
+                            Calcule automaticamente a depreciação anual dos seus bens
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="pi pi-search"></i>
+                        </div>
+                        <div class="feature-title">Filtros Avançados</div>
+                        <div class="feature-description">
+                            Encontre rapidamente qualquer bem com filtros inteligentes
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="pi pi-mobile"></i>
+                        </div>
+                        <div class="feature-title">Interface Responsiva</div>
+                        <div class="feature-description">
+                            Acesse de qualquer dispositivo com design adaptativo
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="pi pi-shield"></i>
+                        </div>
+                        <div class="feature-title">Dados Seguros</div>
+                        <div class="feature-description">
+                            Seus dados protegidos com validações e controles rigorosos
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-section">
+                <h2 class="section-title">Acesso Rápido</h2>
+                <div class="quick-actions">
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <i class="pi pi-list"></i>
+                        </div>
+                        <h3 class="action-title">Gerenciar Bens</h3>
+                        <p class="action-description">
+                            Cadastre novos bens, edite informações existentes, visualize detalhes completos 
+                            incluindo cálculos de depreciação e gerencie todo seu patrimônio.
+                        </p>
+                        <h:link outcome="bens" class="action-button">
+                            <p:commandButton value="Acessar Bens" 
+                                             icon="pi pi-arrow-right" 
+                                             styleClass="ui-button-lg ui-button-info"
+                                             style="width: 100%;"/>
+                        </h:link>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <i class="pi pi-tags"></i>
+                        </div>
+                        <h3 class="action-title">Tipos de Produto</h3>
+                        <p class="action-description">
+                            Configure e organize os tipos de produtos disponíveis no sistema. 
+                            Mantenha uma categorização clara e organizada dos seus bens.
+                        </p>
+                        <h:link outcome="tipos-produto" class="action-button">
+                            <p:commandButton value="Gerenciar Tipos" 
+                                             icon="pi pi-arrow-right" 
+                                             styleClass="ui-button-lg ui-button-success"
+                                             style="width: 100%;"/>
+                        </h:link>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </h:body>
+</html>

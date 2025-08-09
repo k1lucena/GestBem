@@ -1,0 +1,186 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>GestBem - Tipos de Produto</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+        <link href="css/tipo-produto.css" rel="stylesheet"/>
+        <link rel="icon" href="assets/icons8-nintendo-gamecube.ico"/>
+    </h:head>
+
+    <h:body>
+        <div class="header">
+            <div class="header-content">
+                <h:link outcome="index" class="logo">
+                    <i class="pi pi-box"></i>
+                    <span>GestBem</span>
+                </h:link>
+                <div class="nav-menu">
+                    <h:link outcome="index" value="Início"/>
+                    <h:link outcome="bens" value="Bens"/>
+                    <h:link outcome="tipos-produto" value="Tipos" styleClass="active"/>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Tipos de Produto</h1>
+                <p class="page-subtitle">Configure e organize as categorias dos seus bens</p>
+            </div>
+
+            <h2>Estatísticas</h2> 
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">#{tipoBean.totalTipos}</div>
+                    <div class="stat-label">Tipos Cadastrados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">#{tipoBean.tipoMaisUsado.nome}</div>
+                    <div class="stat-label">Tipo Mais Usado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">#{tipoBean.totalBensPorTipo}</div>
+                    <div class="stat-label">Bens Categorizados</div>
+                </div>
+            </div>
+
+            <h:form id="formTipos">
+                <p:growl id="messages" showDetail="true" life="4000"/>
+
+                <h2>Ações principais</h2> 
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Tipos Cadastrados</h2>
+                        <p:commandButton value="Novo Tipo" 
+                                         icon="pi pi-plus" 
+                                         styleClass="ui-button-success ui-button-lg"
+                                         action="#{managerTipoProduto.novoTipo()}"
+                                         update="dialogTipo"
+                                         process="@this"
+                                         oncomplete="PF('dialogTipo').show()" />
+                    </div>
+                </div>
+
+                <h2>Tabela de Tipos</h2> 
+                <div class="card">
+                    <div class="table-container">
+                        <p:dataTable id="tabelaTipos" 
+                                     value="#{managerTipoProduto.tpProdutos}" 
+                                     var="tipo"
+                                     paginator="true" 
+                                     rows="10"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,15,20"
+                                     emptyMessage="Nenhum tipo encontrado"
+                                     styleClass="p-datatable-striped p-datatable-gridlines"
+                                     reflow="true">
+
+                            <p:column headerText="ID" sortBy="#{tipo.id}" style="width: 80px; text-align: center;">
+                                <h:outputText value="#{tipo.id}"/>
+                            </p:column>
+
+                            <p:column headerText="Nome do Tipo" sortBy="#{tipo.nome}" filterBy="#{tipo.nome}" 
+                                      style="min-width: 200px;">
+                                <h:outputText value="#{tipo.nome}" style="font-weight: 500; font-size: 1.1rem;"/>
+                            </p:column>
+
+                            <p:column headerText="Ações" style="width: 100px; text-align: center;">
+                                <div class="action-buttons">
+                                    <p:commandButton icon="pi pi-pencil"
+                                                     title="Editar Tipo"
+                                                     styleClass="ui-button-warning btn-icon"
+                                                     actionListener="#{managerTipoProduto.carregarPorId(tipo.id)}"
+                                                     process="@this"
+                                                     update="formDialogTipo, dialogTipo"
+                                                     oncomplete="PF('dialogTipo').show()" />
+
+
+
+                                    <p:commandButton icon="pi pi-trash" 
+                                                     title="Excluir Tipo"
+                                                     styleClass="ui-button-danger btn-icon"
+                                                     actionListener="#{managerTipoProduto.carregarPorId(tipo.id)}"
+                                                     onclick="PF('confirmDialogTipo').show()"
+                                                     update="formDialogTipo"
+                                                     process="@this">
+                                    </p:commandButton>
+
+                                </div>
+                            </p:column>
+
+                        </p:dataTable>
+
+                    </div>
+                </div>
+            </h:form>
+
+            <p:dialog id="dialogTipo" 
+                      widgetVar="dialogTipo" 
+                      header="#{managerTipoProduto.tpProduto.id != null ? 'Editar Tipo' : 'Cadastrar Novo Tipo'}"
+                      modal="true" 
+                      resizable="false"
+                      draggable="false"
+                      width="500"
+                      responsive="true"
+                      styleClass="dialog-content centralizado">
+
+
+                <h:form id="formDialogTipo">
+                    <div class="form-group">
+                        <label class="form-label">Nome do Tipo *</label>
+                        <p:inputText id="nomeTipo" 
+                                     value="#{managerTipoProduto.tpProduto.nome}" 
+                                     required="true"
+                                     requiredMessage="Nome do tipo é obrigatório"
+                                     maxlength="60"
+                                     placeholder="Digite o nome do tipo"
+                                     style="width: 100%; font-size: 1rem; padding: 0.75rem;"/>
+
+                    </div>
+
+                    <div class="dialog-actions">
+                        <p:commandButton value="Cancelar" 
+                                         icon="pi pi-times"
+                                         onclick="PF('dialogTipo').hide()" 
+                                         process="@this"
+                                         styleClass="ui-button-secondary"/>
+
+                        <p:commandButton value="#{managerTipoProduto.tpProduto.id != null ? 'Atualizar' : 'Cadastrar'}" 
+                                         action="#{managerTipoProduto.save()}"
+                                         update="formTipos:tabelaTipos formTipos:messages @form"
+                                         icon="pi pi-check"
+                                         styleClass="ui-button-success"
+                                         oncomplete="if (!args.validationFailed) PF('dialogTipo').hide();"/>
+
+                    </div>
+                </h:form>
+            </p:dialog>
+
+            <p:confirmDialog id="confirmDialogTipo" 
+                             widgetVar="confirmDialogTipo"
+                             header="Confirmar Exclusão" 
+                             message="Tem certeza que deseja excluir este tipo? Todos os bens associados ficarão sem categoria."
+                             icon="pi pi-exclamation-triangle"
+                             severity="warn">
+
+                <p:commandButton value="Sim, Excluir" 
+                                 icon="pi pi-check"
+                                 action="#{managerTipoProduto.remover()}"
+                                 update="formTipos:tabelaTipos formTipos:messages"
+                                 onclick="PF('confirmDialogTipo').hide()"
+                                 styleClass="ui-button-danger"/>
+
+
+                <p:commandButton value="Cancelar" 
+                                 icon="pi pi-times"
+                                 onclick="PF('confirmDialogTipo').hide()" 
+                                 process="@this"
+                                 styleClass="ui-button-secondary"/>
+            </p:confirmDialog>
+        </div>
+    </h:body>
+</html>

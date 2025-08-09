@@ -9,35 +9,20 @@ import java.util.Map;
  *
  * @author k1
  */
-public abstract class ManagerGeneric implements Serializable{
-    
-    private String visualizar;
-    private String editar;
-    
+public abstract class ManagerGeneric implements Serializable {
+
     @PostConstruct
     public void init() {
         carregarParametros();
-        
-        
+        instanciar();
     }
-    
-    
+
+    public abstract void carregar(String param);
+
+    public abstract void instanciar();
+
     private void carregarParametros() {
         Map<String, String> params = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap();
-        this.visualizar = params.get("visualizar");
-        this.editar = params.get("editar");
-    }
-    
-    public boolean isVizualizar() {
-        return this.visualizar != null && !this.visualizar.isEmpty();
-    }
-    
-    public boolean isEditar() {
-        return this.editar != null && !this.editar.isEmpty();
-    }
-    
-    public boolean isCadastrar() {
-        return !this.isVizualizar()&& !this.isEditar();
     }
 
 }

@@ -1,0 +1,259 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>GestBem - Gestão de Bens</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+        <link href="css/bens.css" rel="stylesheet"/>
+        <link rel="icon" href="assets/icons8-nintendo-gamecube.ico"/>
+    </h:head>
+
+    <h:body>
+        <div class="header">
+            <div class="header-content">
+                <h:link outcome="index" class="logo">
+                    <i class="pi pi-box"></i>
+                    <span>GestBem</span>
+                </h:link>
+                <div class="nav-menu">
+                    <h:link outcome="index" value="Início"/>
+                    <h:link outcome="bens" value="Bens" styleClass="active"/>
+                    <h:link outcome="tipos-produto" value="Tipos"/>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Gestão de Bens</h1>
+                <p class="page-subtitle">Gerencie todos os bens patrimoniais da sua organização</p>
+            </div>
+
+            <h:form id="formBens">
+                <p:growl id="messages" showDetail="true" life="4000"/>
+
+                Ações principais 
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Bens Cadastrados</h2>
+                        <p:commandButton value="Novo Bem" 
+                                         icon="pi pi-plus" 
+                                         styleClass="ui-button-success ui-button-lg"
+                                         action="#{managerBem.novoBem()}"
+                                         update="dialogBem"
+                                         process="@this"
+                                         oncomplete="PF('dialogBem').show()"/>
+                    </div>
+                </div>
+
+                Tabela de Bens 
+                <div class="card">
+                    <div class="table-container">
+                        <p:dataTable id="tabelaBens" 
+                                     value="#{managerBem.bens}" 
+                                     var="bem"
+                                     paginator="true" 
+                                     rows="10"
+                                     paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                     rowsPerPageTemplate="5,10,15,20"
+                                     emptyMessage="Nenhum tipo encontrado"
+                                     styleClass="p-datatable-striped p-datatable-gridlines"
+                                     reflow="true">
+
+                            <p:column headerText="ID" sortBy="#{bem.id}" style="width: 80px; text-align: center;">
+                                <h:outputText value="#{bem.id}"/>
+                            </p:column>
+
+                            <p:column headerText="Nome" sortBy="#{bem.nome}" filterBy="#{bem.nome}" 
+                                      style="min-width: 200px;">
+                                <h:outputText value="#{bem.nome}" style="font-weight: 500;"/>
+                            </p:column>
+
+                            <p:column headerText="Tipo" sortBy="#{bem.tipoProduto.nome}" style="min-width: 150px;">
+                                <p:tag value="#{bem.tipoProduto.nome}" severity="info"/>
+                            </p:column>
+
+                            <p:column headerText="Preço de Compra" sortBy="#{bem.preco}" 
+                                      style="min-width: 140px; text-align: right;">
+                                <h:outputText value="#{bem.preco}" style="font-weight: 600; color: #059669;">
+                                    <f:convertNumber type="currency" currencySymbol="R$ "/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="Data da Compra" sortBy="#{bem.dataCompra}" 
+                                      style="min-width: 120px;">
+                                <h:outputText value="#{bem.dataCompra}">
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="Vida Útil" sortBy="#{bem.vidaUtil}" 
+                                      style="min-width: 100px; text-align: center;">
+                                <p:tag value="#{bem.vidaUtil} anos" severity="warning"/>
+                            </p:column>
+
+                            <p:column headerText="Ações" style="width: 140px; text-align: center;">
+                                <div class="action-buttons">
+                                    <p:commandButton icon="pi pi-eye" 
+                                                     title="Visualizar Detalhes"
+                                                     styleClass="ui-button-info btn-icon"
+                                                     action="detalhes-bem?faces-redirect=true">
+                                        <f:setPropertyActionListener target="#{bemBean.bemSelecionado}" value="#{bem}"/>
+                                    </p:commandButton>
+
+                                    <p:commandButton icon="pi pi-pencil" 
+                                                     title="Editar Bem"
+                                                     styleClass="ui-button-warning btn-icon"
+                                                     actionListener="#{managerBem.carregarPorId(bem.id)}"
+                                                     update="formDialogBem, dialogBem"
+                                                     process="@this"
+                                                     oncomplete="PF('dialogBem').show()"/>
+
+                                    <p:commandButton icon="pi pi-trash" 
+                                                     title="Excluir Bem"
+                                                     styleClass="ui-button-danger btn-icon"
+                                                     actionListener="#{managerBem.carregarPorId(bem.id)}"
+                                                     onclick="PF('confirmDialog').show()"
+                                                     update="formDialogBem"
+                                                     process="@this"/>
+                                </div>
+                            </p:column>
+
+                        </p:dataTable>
+                    </div>
+                </div>
+            </h:form>
+
+            Dialog para Cadastro/Edição 
+            <p:dialog id="dialogBem" 
+                      widgetVar="dialogBem" 
+                      header="#{managerBem.bem.id != null ? 'Editar Bem' : 'Cadastrar Novo Bem'}"
+                      modal="true" 
+                      resizable="false" 
+                      draggable="false"
+                      width="700"
+                      responsive="true"
+                      styleClass="dialog-content">
+
+                <h:form id="formDialogBem">
+                    <div class="form-grid">
+                        <div class="form-group form-grid-full">
+                            <label class="form-label">Nome do Produto *</label>
+                            <p:inputText id="nome" 
+                                         value="#{managerBem.bem.nome}" 
+                                         required="true"
+                                         requiredMessage="Nome é obrigatório"
+                                         placeholder="Digite o nome do produto"
+                                         style="width: 100%"/>
+                        </div>
+
+                        <div class="form-group form-grid-full">
+                            <label class="form-label">Tipo do Produto *</label>
+                            <p:autoComplete id="autoCompleteTipo" dropdown="true" multiple="false"
+                                            converter="#{tipoProdutoConverter}"
+                                            var="tipo" 
+                                            itemLabel="#{tipo.nome}" 
+                                            itemValue="#{tipo}" 
+                                            value="#{managerBem.bem.tipoProduto}" 
+                                            scrollHeight="200"
+                                            style="display: flex;"
+                                            inputStyleClass="form-control"
+                                            completeMethod="#{managerBem.completeTextTipo}" 
+                                            forceSelection="true"/>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Preço de Compra *</label>
+                            <p:inputNumber id="precoCompra" 
+                                           value="#{managerBem.bem.preco}"
+                                           symbol="R$ "
+                                           decimalSeparator=","
+                                           thousandSeparator="."
+                                           decimalPlaces="2"
+                                           required="true"
+                                           requiredMessage="Preço de compra é obrigatório"
+                                           placeholder="0,00"
+                                           style="width: 100%"/>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Data da Compra *</label>
+                            <p:calendar id="dataCompra" 
+                                        value="#{managerBem.bem.dataCompra}"
+                                        pattern="dd/MM/yyyy"
+                                        mask="true"
+                                        required="true"
+                                        requiredMessage="Data da compra é obrigatória"
+                                        placeholder="dd/mm/aaaa"
+                                        showIcon="true"
+                                        style="width: 100%"/>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Vida Útil (anos) *</label>
+                            <p:inputNumber id="vidaUtil" 
+                                           value="#{managerBem.bem.vidaUtil}"
+                                           decimalPlaces="0"
+                                           required="true"
+                                           requiredMessage="Vida útil é obrigatória"
+                                           placeholder="Ex: 10"
+                                           style="width: 100%"/>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Valor Residual</label>
+                            <p:inputNumber id="valorResidual" 
+                                           value="#{managerBem.bem.valorResidual}"
+                                           symbol="R$ "
+                                           decimalSeparator=","
+                                           thousandSeparator="."
+                                           decimalPlaces="2"
+                                           placeholder="0,00 (opcional)"
+                                           style="width: 100%"/>
+                        </div>
+                    </div>
+
+                    <div class="dialog-actions">
+                        <p:commandButton value="Cancelar" 
+                                         icon="pi pi-times"
+                                         onclick="PF('dialogBem').hide()" 
+                                         process="@this"
+                                         styleClass="ui-button-secondary"/>
+
+                        <p:commandButton value="#{managerBem.bem.id != null ? 'Atualizar' : 'Cadastrar'}" 
+                                         icon="pi pi-check"
+                                         action="#{managerBem.save()}"
+                                         update="formBens:tabelaBens formBens:messages messagesDialog"
+                                         oncomplete="if (!args.validationFailed) PF('dialogBem').hide()"
+                                         styleClass="ui-button-success"/>
+                    </div>
+                </h:form>
+            </p:dialog>
+
+            Dialog de Confirmação 
+            <p:confirmDialog id="confirmDialog" 
+                             widgetVar="confirmDialog"
+                             header="Confirmar Exclusão" 
+                             message="Tem certeza que deseja excluir este bem? Esta ação não pode ser desfeita."
+                             icon="pi pi-exclamation-triangle"
+                             severity="warn">
+
+                <p:commandButton value="Sim, Excluir" 
+                                 icon="pi pi-check"
+                                 action="#{managerBem.remover()}"
+                                 update="formBens:tabelaBens formBens:messages"
+                                 onclick="PF('confirmDialog').hide()"
+                                 styleClass="ui-button-danger"/>
+
+                <p:commandButton value="Cancelar" 
+                                 icon="pi pi-times"
+                                 onclick="PF('confirmDialog').hide()" 
+                                 process="@this"
+                                 styleClass="ui-button-secondary"/>
+            </p:confirmDialog>
+        </div>
+    </h:body>
+</html>

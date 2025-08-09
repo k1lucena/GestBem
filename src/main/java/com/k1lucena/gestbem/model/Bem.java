@@ -1,5 +1,6 @@
 package com.k1lucena.gestbem.model;
 
+import com.k1lucena.gestbem.generic.EntityGeneric;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -9,7 +10,7 @@ import java.util.Objects;
  * @author k1
  */
 @Entity
-public class Bem {
+public class Bem extends EntityGeneric{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,13 +26,12 @@ public class Bem {
     @Column(nullable = false)
     private double preco;
 
-    @Column(nullable = false)
+    @Column(nullable = false, name = "data_compra")
     private LocalDate dataCompra;
 
     @Column(nullable = false)
     private int vidaUtil;
 
-    @Column(nullable = false)
     private double valorResidual;
 
     private LocalDate dataCadastro;

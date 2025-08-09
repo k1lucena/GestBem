@@ -1,4 +1,14 @@
 com\k1lucena\gestbem\resources\JakartaEE11Resource.class
-com\k1lucena\gestbem\JakartaRestConfiguration.class
-com\k1lucena\gestbem\model\Bem.class
+com\k1lucena\gestbem\generic\ManagerGeneric.class
+com\k1lucena\gestbem\service\BemService.class
+com\k1lucena\gestbem\service\TipoProdutoService.class
+com\k1lucena\gestbem\generic\ServiceGeneric.class
+com\k1lucena\gestbem\utils\Utils.class
+com\k1lucena\gestbem\utils\Message.class
+com\k1lucena\gestbem\manager\ManagerTipoProduto.class
+com\k1lucena\gestbem\manager\ManagerBem.class
 com\k1lucena\gestbem\model\TipoProduto.class
+com\k1lucena\gestbem\converter\TipoProdutoConverter.class
+com\k1lucena\gestbem\JakartaRestConfiguration.class
+com\k1lucena\gestbem\generic\EntityGeneric.class
+com\k1lucena\gestbem\model\Bem.class

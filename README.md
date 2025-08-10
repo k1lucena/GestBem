@@ -5,18 +5,6 @@ O **GestBem** é um sistema web desenvolvido para gerenciar os bens de uma organ
 
 ---
 
-## Índice
-
-- [Funcionalidades](#-funcionalidades)  
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)  
-- [Arquitetura do Sistema](#-arquitetura-do-sistema)  
-- [Configuração e Execução](#-configuração-e-execução)  
-- [Estrutura do Projeto](#-estrutura-do-projeto)  
-- [Cálculo de Depreciação](#-cálculo-de-depreciação)  
-- [Telas do Sistema](#-telas-do-sistema)  
-
----
-
 ## Funcionalidades
 
 - **Cadastro de Bens**: Permite registrar um novo bem com os seguintes atributos:

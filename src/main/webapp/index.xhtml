@@ -35,17 +35,17 @@
 
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-number">#{bemBean.totalBens}</div>
+                        <div class="stat-number">#{managerBem.carregarQuantidade(bem)}</div>
                         <div class="stat-label">Total de Bens</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">#{tipoBean.totalTipos}</div>
+                        <div class="stat-number">#{managerTipoProduto.carregarQuantidade(tipoProduto)}</div>
                         <div class="stat-label">Tipos Cadastrados</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-number">
-                            <h:outputText value="#{bemBean.valorTotalPatrimonio}">
-                                <f:convertNumber type="currency" currencySymbol="R$ " maxFractionDigits="0"/>
+                            <h:outputText value="#{managerBem.valorTotal(bem)}">
+                                <f:convertNumber type="currency" currencySymbol="R$ " maxFractionDigits="2"/>
                             </h:outputText>
                         </div>
                         <div class="stat-label">Valor Total</div>
@@ -105,10 +105,11 @@
                             incluindo cálculos de depreciação e gerencie todo seu patrimônio.
                         </p>
                         <h:link outcome="bens" class="action-button">
-                            <p:commandButton value="Acessar Bens" 
-                                             icon="pi pi-arrow-right" 
-                                             styleClass="ui-button-lg ui-button-info"
-                                             style="width: 100%;"/>
+                            <p:button value="Acessar Bens" 
+                                      outcome="bens"
+                                      icon="pi pi-arrow-right" 
+                                      styleClass="ui-button-lg ui-button-info"
+                                      style="width: 100%;"/>
                         </h:link>
                     </div>
 
@@ -122,10 +123,11 @@
                             Mantenha uma categorização clara e organizada dos seus bens.
                         </p>
                         <h:link outcome="tipos-produto" class="action-button">
-                            <p:commandButton value="Gerenciar Tipos" 
-                                             icon="pi pi-arrow-right" 
-                                             styleClass="ui-button-lg ui-button-success"
-                                             style="width: 100%;"/>
+                            <p:button value="Gerenciar Tipos" 
+                                      outcome="tipos-produto"
+                                      icon="pi pi-arrow-right" 
+                                      styleClass="ui-button-lg ui-button-success"
+                                      style="width: 100%;"/>
                         </h:link>
                     </div>
                 </div>

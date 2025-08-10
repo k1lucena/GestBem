@@ -13,13 +13,12 @@ import java.util.List;
  * @author k1
  */
 @Stateless
-public class BemService extends ServiceGeneric<Bem>{
+public class BemService extends ServiceGeneric<Bem> {
 
     public BemService() {
         super(Bem.class);
     }
-    
-    
+
     public void remover(Bem bem) {
         bem.setAtivo(Boolean.FALSE);
         this.update(bem);
@@ -43,5 +42,24 @@ public class BemService extends ServiceGeneric<Bem>{
         return query.getResultList();
     }
 
+    public int quantidadeBens(Bem bem) {
+        Query query = getEm().createQuery(
+                "SELECT COUNT(b) FROM Bem b WHERE b.ativo = true"
+        );
+        Long resultado = (Long) query.getSingleResult();
+        return resultado.intValue();
+    }
+    
+    public double valorTotal(Bem bem) {
+        Query query = getEm().createNativeQuery("select Sum(b.preco)  from bem b where b.ativo = true");
+        Object resultado = query.getSingleResult();
+        
+        if (resultado == null) {
+            return 0.0;
+        }
+        
+        return ((Number) resultado).doubleValue();
+       
+    }
 
 }

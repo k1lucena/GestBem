@@ -11,6 +11,7 @@ import jakarta.ejb.EJB;
 import jakarta.inject.Named;
 import jakarta.faces.view.ViewScoped;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -52,13 +53,18 @@ public class ManagerBem extends ManagerGeneric {
         this.bens = new ArrayList<>();
     }
 
+    @Override
+    public String getUrlView() {
+        return "detalhes-bem.xhtml?view=" + this.bem.getId();
+    }
+
     public void carregarBens() {
         bens = bemService.findAll();
     }
 
     public void save() {
         if (bem.getTipoProduto() == null) {
-            Message.messageError("O Tipo do Produto deve ser selecionado!");
+            Message.messageError("O tipo do produto precisa ser selecionado!");
             return;
         }
         try {
@@ -66,16 +72,16 @@ public class ManagerBem extends ManagerGeneric {
                 bemService.save(bem);
                 instanciar();
                 carregarBens();
-                Message.messageInfo("Salvo com sucesso!");
+                Message.messageInfo("Bem salvo com sucesso!");
             } else {
                 bemService.update(bem);
                 carregarBens();
-                Message.messageInfo("Altualizado com sucesso!");
+                Message.messageInfo("Bem atualizado com sucesso!");
             }
 
         } catch (Exception e) {
             e.printStackTrace();
-            Message.messageError("Ops, erro ao salvar!");
+            Message.messageError("Ops! Erro ao salvar. Tente novamente.");
         }
     }
 
@@ -93,7 +99,7 @@ public class ManagerBem extends ManagerGeneric {
             Message.messageInfo("Bem removido com sucesso!");
         } catch (Exception e) {
             e.printStackTrace();
-            Message.messageError("Erro ao remover o tipo!");
+            Message.messageError("Erro ao remover o tipo! Por favor, verifique e tente novamente.");
         }
     }
 
@@ -107,6 +113,18 @@ public class ManagerBem extends ManagerGeneric {
 
     public void pesquisar() {
         bens = bemService.pesquisarBem(bem);
+    }
+
+    public int carregarQuantidade(Bem bem) {
+        return bemService.quantidadeBens(bem);
+    }
+
+    public double valorTotal(Bem bem) {
+        return bemService.valorTotal(bem);
+    }
+
+    public Date getDataAtual() {
+        return new Date();
     }
 
     public BemService getBemService() {

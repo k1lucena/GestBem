@@ -53,7 +53,7 @@ public class ManagerTipoProduto extends ManagerGeneric {
                 tpService.save(tpProduto);
                 instanciar();
                 carregarTipos();
-                Message.messageInfo("Salvo com sucesso!");
+                Message.messageInfo("Tipo de produto salvo com sucesso!");
             } else {
                 tpService.update(tpProduto);
                 carregarTipos();
@@ -62,19 +62,24 @@ public class ManagerTipoProduto extends ManagerGeneric {
 
         } catch (Exception e) {
             e.printStackTrace();
-            Message.messageError("Ops, erro ao salvar!");
+            Message.messageError("Ops! Erro ao salvar. Tente novamente.");
         }
 
     }
 
     public void remover() {
         try {
-            tpService.remover(tpProduto);
-            carregarTipos();
-            Message.messageInfo("Tipo removido com sucesso!");
+            if (tpService.possuiDependencia(tpProduto)) {
+                Message.messageWarn("O tipo de produto possui dependências e não pode ser removido!");
+            } else {
+                tpService.remover(tpProduto);
+                carregarTipos();
+                Message.messageInfo("Tipo de produto removido com sucesso!");
+            }
+
         } catch (Exception e) {
             e.printStackTrace();
-            Message.messageError("Ops, erro ao remover o tipo!");
+            Message.messageError("Ops! Erro ao remover o tipo de produto. Por favor, tente novamente.");
         }
     }
 
@@ -84,6 +89,28 @@ public class ManagerTipoProduto extends ManagerGeneric {
 
     public void novoTipo() {
         tpProduto = new TipoProduto();
+    }
+
+    public int carregarQuantidade(TipoProduto tipoProduto) {
+        return tpService.quantidadeTipos(tipoProduto);
+    }
+
+    public String tipoMaisUsado() {
+        List<String> tipos = tpService.tipoMaisUsado(tpProduto);
+
+        if (tipos.isEmpty()) {
+            return "Nenhum tipo de produto ativo com bens ativos encontrado.";
+        }
+        
+        if (tipos.size() == 1) {
+            return tipos.get(0);
+        }
+        
+        return "Tipos mais usados empatados";
+    }
+    
+    public int bensCategorizados(TipoProduto tipoProduto) {
+        return tpService.bensCategorizados(tipoProduto);
     }
 
     public void pesquisar() {
@@ -100,6 +127,11 @@ public class ManagerTipoProduto extends ManagerGeneric {
 
     public List<TipoProduto> getTpProdutos() {
         return tpProdutos;
+    }
+
+    @Override
+    public String getUrlView() {
+        return "";
     }
 
 }

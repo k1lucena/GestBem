@@ -3,6 +3,7 @@ package com.k1lucena.gestbem.model;
 import com.k1lucena.gestbem.generic.EntityGeneric;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 /**
@@ -10,7 +11,7 @@ import java.util.Objects;
  * @author k1
  */
 @Entity
-public class Bem extends EntityGeneric{
+public class Bem extends EntityGeneric {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -44,18 +45,42 @@ public class Bem extends EntityGeneric{
         }
         return (preco - valorResidual) / vidaUtil;
     }
-    
+
+    public double getTempoUso() {
+        long diasUsados = ChronoUnit.DAYS.between(this.dataCompra, LocalDate.now());
+        if (diasUsados < 0) {
+            return 0.0;
+        }
+        return diasUsados / 365.00;
+    }
+
+    public double getValorAtual() {
+        double depAcumulada = getDepreciacao() * getTempoUso();
+        double valor = this.preco - depAcumulada;
+        return valor;
+    }
+
+    public double getPorcentagem() {
+        double depAcumulada = getDepreciacao() * getTempoUso();
+        double valor = this.preco - this.valorResidual;
+        if (valor == 0) {
+            return 0.00;
+        }
+        double porcentagem = (depAcumulada / valor) * 100;
+        return porcentagem;
+    }
+
     @PrePersist
     public void aoCadastrar() {
         this.dataCadastro = LocalDate.now();
         this.dataAtualizacao = LocalDate.now();
         this.ativo = true;
     }
-    
+
     @PreUpdate
     public void aoAtualizar() {
         this.dataAtualizacao = LocalDate.now();
-    } 
+    }
 
     public Bem() {
     }
@@ -215,5 +240,4 @@ public class Bem extends EntityGeneric{
     public String toString() {
         return "Bem{" + "id=" + id + ", nome=" + nome + ", tipoProduto=" + tipoProduto + ", preco=" + preco + ", dataCompra=" + dataCompra + ", vidaUtil=" + vidaUtil + ", valorResidual=" + valorResidual + ", dataCadastro=" + dataCadastro + ", dataAtualizacao=" + dataAtualizacao + ", ativo=" + ativo + '}';
     }
-
 }

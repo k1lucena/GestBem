@@ -2,413 +2,15 @@
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui">
+
     <h:head>
         <title>GestBem - Detalhes do Bem</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-        <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
-            
-            body {
-                font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-                background: #f8fafc;
-                color: #334155;
-                line-height: 1.6;
-            }
-            
-            .header {
-                background: white;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-                padding: 1rem 0;
-                position: sticky;
-                top: 0;
-                z-index: 1000;
-            }
-            
-            .header-content {
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 0 2rem;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-            
-            .logo {
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: #4f46e5;
-                text-decoration: none;
-            }
-            
-            .logo i {
-                font-size: 2rem;
-                background: linear-gradient(135deg, #4f46e5, #7c3aed);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-            
-            .nav-menu {
-                display: flex;
-                gap: 2rem;
-                align-items: center;
-            }
-            
-            .nav-menu a {
-                color: #64748b;
-                text-decoration: none;
-                font-weight: 500;
-                padding: 0.5rem 1rem;
-                border-radius: 8px;
-                transition: all 0.3s ease;
-            }
-            
-            .nav-menu a:hover {
-                color: #4f46e5;
-                background: rgba(79, 70, 229, 0.1);
-            }
-            
-            .container {
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 2rem;
-            }
-            
-            .page-header {
-                background: linear-gradient(135deg, #7c3aed, #a855f7);
-                color: white;
-                padding: 3rem 2rem;
-                border-radius: 16px;
-                margin-bottom: 2rem;
-                position: relative;
-                overflow: hidden;
-            }
-            
-            .page-header::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                right: 0;
-                width: 200px;
-                height: 200px;
-                background: rgba(255, 255, 255, 0.1);
-                border-radius: 50%;
-                transform: translate(50px, -50px);
-            }
-            
-            .page-title {
-                font-size: 2.5rem;
-                font-weight: 700;
-                margin-bottom: 0.5rem;
-                position: relative;
-                z-index: 1;
-            }
-            
-            .page-subtitle {
-                opacity: 0.9;
-                font-size: 1.1rem;
-                position: relative;
-                z-index: 1;
-            }
-            
-            .breadcrumb {
-                background: white;
-                border-radius: 8px;
-                padding: 1rem;
-                margin-bottom: 1.5rem;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-                border: 1px solid #e2e8f0;
-            }
-            
-            .breadcrumb a {
-                color: #4f46e5;
-                text-decoration: none;
-            }
-            
-            .breadcrumb a:hover {
-                text-decoration: underline;
-            }
-            
-            .card {
-                background: white;
-                border-radius: 12px;
-                padding: 2rem;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-                margin-bottom: 1.5rem;
-                border: 1px solid #e2e8f0;
-            }
-            
-            .card-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 2rem;
-                padding-bottom: 1rem;
-                border-bottom: 2px solid #e2e8f0;
-            }
-            
-            .card-title {
-                font-size: 1.5rem;
-                font-weight: 600;
-                color: #1e293b;
-                margin: 0;
-                display: flex;
-                align-items: center;
-                gap: 0.75rem;
-            }
-            
-            .card-title i {
-                color: #7c3aed;
-            }
-            
-            .action-buttons {
-                display: flex;
-                gap: 0.75rem;
-            }
-            
-            .info-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-                gap: 2rem;
-                margin-bottom: 2rem;
-            }
-            
-            .info-item {
-                background: #f8fafc;
-                border-radius: 8px;
-                padding: 1.5rem;
-                border-left: 4px solid #4f46e5;
-            }
-            
-            .info-label {
-                font-size: 0.875rem;
-                font-weight: 500;
-                color: #64748b;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                margin-bottom: 0.5rem;
-            }
-            
-            .info-value {
-                font-size: 1.25rem;
-                font-weight: 600;
-                color: #1e293b;
-            }
-            
-            .info-value.price {
-                color: #059669;
-                font-size: 1.5rem;
-            }
-            
-            .metrics-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                gap: 1.5rem;
-                margin-bottom: 2rem;
-            }
-            
-            .metric-card {
-                background: linear-gradient(135deg, #f8fafc, #ffffff);
-                border-radius: 12px;
-                padding: 2rem;
-                text-align: center;
-                border: 1px solid #e2e8f0;
-                position: relative;
-                overflow: hidden;
-                transition: transform 0.3s ease;
-            }
-            
-            .metric-card:hover {
-                transform: translateY(-4px);
-            }
-            
-            .metric-card::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                height: 4px;
-                background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            }
-            
-            .metric-card.depreciation::before {
-                background: linear-gradient(135deg, #ef4444, #dc2626);
-            }
-            
-            .metric-card.value::before {
-                background: linear-gradient(135deg, #10b981, #059669);
-            }
-            
-            .metric-card.percentage::before {
-                background: linear-gradient(135deg, #f59e0b, #d97706);
-            }
-            
-            .metric-icon {
-                width: 64px;
-                height: 64px;
-                border-radius: 50%;
-                background: linear-gradient(135deg, #4f46e5, #7c3aed);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                margin: 0 auto 1rem;
-                color: white;
-                font-size: 1.5rem;
-            }
-            
-            .metric-card.depreciation .metric-icon {
-                background: linear-gradient(135deg, #ef4444, #dc2626);
-            }
-            
-            .metric-card.value .metric-icon {
-                background: linear-gradient(135deg, #10b981, #059669);
-            }
-            
-            .metric-card.percentage .metric-icon {
-                background: linear-gradient(135deg, #f59e0b, #d97706);
-            }
-            
-            .metric-label {
-                font-size: 0.875rem;
-                color: #64748b;
-                margin-bottom: 0.5rem;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-            }
-            
-            .metric-value {
-                font-size: 2rem;
-                font-weight: 700;
-                color: #1e293b;
-            }
-            
-            .chart-container {
-                background: white;
-                border-radius: 12px;
-                padding: 2rem;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-                border: 1px solid #e2e8f0;
-            }
-            
-            .timeline {
-                position: relative;
-                padding-left: 2rem;
-            }
-            
-            .timeline::before {
-                content: '';
-                position: absolute;
-                left: 0.75rem;
-                top: 0;
-                bottom: 0;
-                width: 2px;
-                background: #e2e8f0;
-            }
-            
-            .timeline-item {
-                position: relative;
-                margin-bottom: 2rem;
-                background: white;
-                border-radius: 8px;
-                padding: 1.5rem;
-                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-                border: 1px solid #e2e8f0;
-            }
-            
-            .timeline-item::before {
-                content: '';
-                position: absolute;
-                left: -2.25rem;
-                top: 1.5rem;
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background: #4f46e5;
-                border: 3px solid white;
-                box-shadow: 0 0 0 2px #4f46e5;
-            }
-            
-            .timeline-date {
-                font-size: 0.875rem;
-                color: #64748b;
-                margin-bottom: 0.5rem;
-            }
-            
-            .timeline-title {
-                font-weight: 600;
-                color: #1e293b;
-                margin-bottom: 0.25rem;
-            }
-            
-            .timeline-description {
-                color: #64748b;
-                font-size: 0.875rem;
-            }
-            
-            @media (max-width: 768px) {
-                .header-content {
-                    flex-direction: column;
-                    gap: 1rem;
-                    padding: 0 1rem;
-                }
-                
-                .nav-menu {
-                    gap: 1rem;
-                }
-                
-                .container {
-                    padding: 1rem;
-                }
-                
-                .page-header {
-                    padding: 2rem 1rem;
-                }
-                
-                .page-title {
-                    font-size: 2rem;
-                }
-                
-                .card {
-                    padding: 1.5rem;
-                }
-                
-                .card-header {
-                    flex-direction: column;
-                    gap: 1rem;
-                    align-items: stretch;
-                }
-                
-                .info-grid {
-                    grid-template-columns: 1fr;
-                }
-                
-                .metrics-grid {
-                    grid-template-columns: 1fr;
-                }
-                
-                .metric-value {
-                    font-size: 1.5rem;
-                }
-                
-                .timeline {
-                    padding-left: 1.5rem;
-                }
-                
-                .timeline-item::before {
-                    left: -1.75rem;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="css/detalhe-bem.css"/>
+        <link rel="icon" href="assets/icons8-nintendo-gamecube.ico"/>
     </h:head>
+
     <h:body>
         <div class="header">
             <div class="header-content">
@@ -423,44 +25,32 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="container">
+            <div class="breadcrumb" style="display: flex; align-items: center; justify-content: space-between">
+                <div>
+                    <h:link outcome="index" value="Início"/> / 
+                    <h:link outcome="bens" value="Bens"/> / 
+                    <span>#{managerBem.bem.nome}</span>
+                </div>
+                <div class="action-buttons">
+                    <p:commandButton value="Voltar" 
+                                     icon="pi pi-arrow-left" 
+                                     styleClass="ui-button-secondary"
+                                     action="bens?faces-redirect=true"/>
+                </div>
+
+            </div>
+
             <div class="page-header">
                 <h1 class="page-title">Detalhes do Bem</h1>
                 <p class="page-subtitle">Visualização completa e análise de depreciação</p>
             </div>
-            
-             Breadcrumb 
-            <div class="breadcrumb">
-                <h:link outcome="index" value="Início"/> / 
-                <h:link outcome="bens" value="Bens"/> / 
-                <span>#{bemBean.bemSelecionado.nome}</span>
-            </div>
-            
+
             <h:form id="formDetalhes">
                 <p:growl id="messages" showDetail="true" life="4000"/>
-                
-                 Ações principais 
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">
-                            <i class="pi pi-info-circle"></i>
-                            #{bemBean.bemSelecionado.nome}
-                        </h2>
-                        <div class="action-buttons">
-                            <p:commandButton value="Editar" 
-                                           icon="pi pi-pencil" 
-                                           styleClass="ui-button-warning"
-                                           action="#{bemBean.editarBem}"/>
-                            <p:commandButton value="Voltar" 
-                                           icon="pi pi-arrow-left" 
-                                           styleClass="ui-button-secondary"
-                                           action="bens?faces-redirect=true"/>
-                        </div>
-                    </div>
-                </div>
 
-                 Informações Básicas 
+                <h2>Informações Básicas</h2> 
                 <div class="card">
                     <h3 class="card-title">
                         <i class="pi pi-file"></i>
@@ -469,43 +59,42 @@
                     <div class="info-grid">
                         <div class="info-item">
                             <div class="info-label">Nome do Produto</div>
-                            <div class="info-value">#{bemBean.bemSelecionado.nome}</div>
+                            <div class="info-value">#{managerBem.bem.nome}</div>
                         </div>
-                        
+
                         <div class="info-item">
                             <div class="info-label">Tipo do Produto</div>
                             <div class="info-value">
-                                <p:tag value="#{bemBean.bemSelecionado.tipo.nome}" severity="info"/>
+                                <p:tag value="#{managerBem.bem.tipoProduto.nome}" severity="info"/>
                             </div>
                         </div>
-                        
+
                         <div class="info-item">
                             <div class="info-label">Preço de Compra</div>
                             <div class="info-value price">
-                                <h:outputText value="#{bemBean.bemSelecionado.precoCompra}">
+                                <h:outputText value="#{managerBem.bem.preco}">
                                     <f:convertNumber type="currency" currencySymbol="R$ "/>
                                 </h:outputText>
                             </div>
                         </div>
-                        
+
                         <div class="info-item">
                             <div class="info-label">Data da Compra</div>
                             <div class="info-value">
-                                <h:outputText value="#{bemBean.bemSelecionado.dataCompra}">
-                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                <h:outputText value="#{managerBem.bem.dataCompra}" converter="#{dateConverter}">
                                 </h:outputText>
                             </div>
                         </div>
-                        
+
                         <div class="info-item">
                             <div class="info-label">Vida Útil</div>
-                            <div class="info-value">#{bemBean.bemSelecionado.vidaUtil} anos</div>
+                            <div class="info-value">#{managerBem.bem.vidaUtil} anos</div>
                         </div>
-                        
+
                         <div class="info-item">
                             <div class="info-label">Valor Residual</div>
                             <div class="info-value price">
-                                <h:outputText value="#{bemBean.bemSelecionado.valorResidual}">
+                                <h:outputText value="#{managerBem.bem.valorResidual}">
                                     <f:convertNumber type="currency" currencySymbol="R$ "/>
                                 </h:outputText>
                             </div>
@@ -513,7 +102,7 @@
                     </div>
                 </div>
 
-                 Análise de Depreciação 
+                <h2>Análise de Depreciação</h2>
                 <div class="card">
                     <h3 class="card-title">
                         <i class="pi pi-chart-line"></i>
@@ -526,31 +115,31 @@
                             </div>
                             <div class="metric-label">Depreciação Anual</div>
                             <div class="metric-value">
-                                <h:outputText value="#{bemBean.calcularDepreciacaoAnual(bemBean.bemSelecionado)}">
+                                <h:outputText value="#{managerBem.bem.depreciacao}">
                                     <f:convertNumber type="currency" currencySymbol="R$ "/>
                                 </h:outputText>
                             </div>
                         </div>
-                        
+
                         <div class="metric-card value">
                             <div class="metric-icon">
                                 <i class="pi pi-dollar"></i>
                             </div>
                             <div class="metric-label">Valor Atual Estimado</div>
                             <div class="metric-value">
-                                <h:outputText value="#{bemBean.calcularValorAtual(bemBean.bemSelecionado)}">
+                                <h:outputText value="#{managerBem.bem.valorAtual}">
                                     <f:convertNumber type="currency" currencySymbol="R$ "/>
                                 </h:outputText>
                             </div>
                         </div>
-                        
+
                         <div class="metric-card percentage">
                             <div class="metric-icon">
                                 <i class="pi pi-percentage"></i>
                             </div>
                             <div class="metric-label">Depreciação Acumulada</div>
                             <div class="metric-value">
-                                <h:outputText value="#{bemBean.calcularPercentualDepreciacao(bemBean.bemSelecionado)}">
+                                <h:outputText value="#{managerBem.bem.porcentagem}">
                                     <f:convertNumber pattern="#0.0"/>
                                 </h:outputText>%
                             </div>
@@ -558,69 +147,7 @@
                     </div>
                 </div>
 
-                 Gráfico de Depreciação 
-                <div class="card">
-                    <h3 class="card-title">
-                        <i class="pi pi-chart-bar"></i>
-                        Evolução da Depreciação
-                    </h3>
-                    <div class="chart-container">
-                        <p:chart type="line" 
-                                 model="#{bemBean.criarGraficoDepreciacao(bemBean.bemSelecionado)}" 
-                                 style="height:400px"
-                                 responsive="true"/>
-                    </div>
-                </div>
-
-                 Histórico e Timeline 
-                <div class="card">
-                    <h3 class="card-title">
-                        <i class="pi pi-history"></i>
-                        Histórico do Bem
-                    </h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-date">
-                                <h:outputText value="#{bemBean.bemSelecionado.dataCadastro}">
-                                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
-                                </h:outputText>
-                            </div>
-                            <div class="timeline-title">Bem Cadastrado</div>
-                            <div class="timeline-description">
-                                Bem cadastrado no sistema com valor de 
-                                <h:outputText value="#{bemBean.bemSelecionado.precoCompra}">
-                                    <f:convertNumber type="currency" currencySymbol="R$ "/>
-                                </h:outputText>
-                            </div>
-                        </div>
-                        
-                        <div class="timeline-item">
-                            <div class="timeline-date">
-                                <h:outputText value="#{bemBean.bemSelecionado.dataCompra}">
-                                    <f:convertDateTime pattern="dd/MM/yyyy"/>
-                                </h:outputText>
-                            </div>
-                            <div class="timeline-title">Data de Aquisição</div>
-                            <div class="timeline-description">
-                                Bem adquirido e colocado em uso operacional
-                            </div>
-                        </div>
-                        
-                        <div class="timeline-item">
-                            <div class="timeline-date">
-                                <h:outputText value="#{bemBean.bemSelecionado.dataAtualizacao}">
-                                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
-                                </h:outputText>
-                            </div>
-                            <div class="timeline-title">Última Atualização</div>
-                            <div class="timeline-description">
-                                Informações do bem foram atualizadas no sistema
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                 Informações Adicionais 
+                <h2>Informações Adicionais</h2> 
                 <div class="card">
                     <h3 class="card-title">
                         <i class="pi pi-info"></i>
@@ -630,47 +157,25 @@
                         <div class="info-item">
                             <div class="info-label">Data de Cadastro</div>
                             <div class="info-value">
-                                <h:outputText value="#{bemBean.bemSelecionado.dataCadastro}">
-                                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                                <h:outputText value="#{managerBem.bem.dataCadastro}" converter="#{dateConverter}">
                                 </h:outputText>
                             </div>
                         </div>
-                        
+
                         <div class="info-item">
                             <div class="info-label">Última Atualização</div>
                             <div class="info-value">
-                                <h:outputText value="#{bemBean.bemSelecionado.dataAtualizacao}">
-                                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                                <h:outputText value="#{managerBem.bem.dataAtualizacao}" converter="#{dateConverter}">
                                 </h:outputText>
                             </div>
                         </div>
-                        
-                        <div class="info-item">
-                            <div class="info-label">Status</div>
-                            <div class="info-value">
-                                <p:tag value="#{bemBean.bemSelecionado.ativo ? 'Ativo' : 'Inativo'}" 
-                                       severity="#{bemBean.bemSelecionado.ativo ? 'success' : 'danger'}"/>
-                            </div>
-                        </div>
-                        
+
                         <div class="info-item">
                             <div class="info-label">Código Patrimonial</div>
-                            <div class="info-value">#{bemBean.bemSelecionado.codigo}</div>
+                            <div class="info-value">#{managerBem.bem.id}</div>
                         </div>
                     </div>
-                    
-                    <div class="info-item" style="margin-top: 1.5rem;">
-                        <div class="info-label">Observações</div>
-                        <div class="info-value">
-                            <h:outputText value="#{bemBean.bemSelecionado.observacoes}" 
-                                         rendered="#{not empty bemBean.bemSelecionado.observacoes}"/>
-                            <span style="color: #64748b; font-style: italic;" 
-                                  rendered="#{empty bemBean.bemSelecionado.observacoes}">
-                                Nenhuma observação registrada
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                </div>   
             </h:form>
         </div>
     </h:body>

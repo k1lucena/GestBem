@@ -33,12 +33,12 @@
             </div>
 
             <h:form id="formBens">
-                <p:growl id="messages" showDetail="true" life="4000"/>
+                <p:growl id="messages" showDetail="false" life="4000"/>
 
-                Ações principais 
+                <h2>Ações principais</h2>
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="card-title">Bens Cadastrados</h2>
+                        <h2 class="card-title">Cadastrar Bem</h2>
                         <p:commandButton value="Novo Bem" 
                                          icon="pi pi-plus" 
                                          styleClass="ui-button-success ui-button-lg"
@@ -49,7 +49,7 @@
                     </div>
                 </div>
 
-                Tabela de Bens 
+                <h2>Tabela de Bens</h2> 
                 <div class="card">
                     <div class="table-container">
                         <p:dataTable id="tabelaBens" 
@@ -85,7 +85,7 @@
 
                             <p:column headerText="Data da Compra" sortBy="#{bem.dataCompra}" 
                                       style="min-width: 120px;">
-                                <h:outputText value="#{bem.dataCompra}">
+                                <h:outputText value="#{bem.dataCompra}" converter="#{dateConverter}">
                                 </h:outputText>
                             </p:column>
 
@@ -96,12 +96,14 @@
 
                             <p:column headerText="Ações" style="width: 140px; text-align: center;">
                                 <div class="action-buttons">
-                                    <p:commandButton icon="pi pi-eye" 
-                                                     title="Visualizar Detalhes"
-                                                     styleClass="ui-button-info btn-icon"
-                                                     action="detalhes-bem?faces-redirect=true">
-                                        <f:setPropertyActionListener target="#{bemBean.bemSelecionado}" value="#{bem}"/>
-                                    </p:commandButton>
+                                    <p:button icon="pi pi-eye"
+                                              title="Visualizar Detalhes"
+                                              styleClass="ui-button-info btn-icon"
+                                              outcome="detalhes-bem">
+                                        <f:param name="view" value="#{bem.id}" />
+                                    </p:button>
+
+
 
                                     <p:commandButton icon="pi pi-pencil" 
                                                      title="Editar Bem"
@@ -126,7 +128,6 @@
                 </div>
             </h:form>
 
-            Dialog para Cadastro/Edição 
             <p:dialog id="dialogBem" 
                       widgetVar="dialogBem" 
                       header="#{managerBem.bem.id != null ? 'Editar Bem' : 'Cadastrar Novo Bem'}"
@@ -135,7 +136,7 @@
                       draggable="false"
                       width="700"
                       responsive="true"
-                      styleClass="dialog-content">
+                      styleClass="dialog-content centralizado">
 
                 <h:form id="formDialogBem">
                     <div class="form-grid">
@@ -188,6 +189,7 @@
                                         required="true"
                                         requiredMessage="Data da compra é obrigatória"
                                         placeholder="dd/mm/aaaa"
+                                        maxdate="#{managerBem.dataAtual}"
                                         showIcon="true"
                                         style="width: 100%"/>
                         </div>
@@ -223,23 +225,24 @@
                                          process="@this"
                                          styleClass="ui-button-secondary"/>
 
-                        <p:commandButton value="#{managerBem.bem.id != null ? 'Atualizar' : 'Cadastrar'}" 
+                        <p:commandButton value="#{managerBem.bem.id != null ? 'Atualizar' : 'Cadastrar'}"
                                          icon="pi pi-check"
                                          action="#{managerBem.save()}"
-                                         update="formBens:tabelaBens formBens:messages messagesDialog"
-                                         oncomplete="if (!args.validationFailed) PF('dialogBem').hide()"
+                                         update="formDialogBem formBens:tabelaBens formBens:messages messagesDialog"
+                                         oncomplete="if (!args.validationFailed) PF('dialogBem').show()"
                                          styleClass="ui-button-success"/>
+
                     </div>
                 </h:form>
             </p:dialog>
 
-            Dialog de Confirmação 
             <p:confirmDialog id="confirmDialog" 
                              widgetVar="confirmDialog"
                              header="Confirmar Exclusão" 
                              message="Tem certeza que deseja excluir este bem? Esta ação não pode ser desfeita."
                              icon="pi pi-exclamation-triangle"
-                             severity="warn">
+                             severity="warn"
+                             styleClass="centralizado">
 
                 <p:commandButton value="Sim, Excluir" 
                                  icon="pi pi-check"

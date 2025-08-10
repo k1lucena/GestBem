@@ -224,6 +224,21 @@ body {
     width: 100%;
 }
 
+.ui-dialog.centralizado {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+}
+
+body .ui-autocomplete .ui-autocomplete-input.ui-autocomplete-dd-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
 @media (max-width: 768px) {
     .header-content {
         flex-direction: column;

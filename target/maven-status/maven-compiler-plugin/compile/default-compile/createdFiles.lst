@@ -8,6 +8,7 @@ com\k1lucena\gestbem\utils\Message.class
 com\k1lucena\gestbem\manager\ManagerTipoProduto.class
 com\k1lucena\gestbem\manager\ManagerBem.class
 com\k1lucena\gestbem\model\TipoProduto.class
+com\k1lucena\gestbem\converter\DateConverter.class
 com\k1lucena\gestbem\converter\TipoProdutoConverter.class
 com\k1lucena\gestbem\JakartaRestConfiguration.class
 com\k1lucena\gestbem\generic\EntityGeneric.class

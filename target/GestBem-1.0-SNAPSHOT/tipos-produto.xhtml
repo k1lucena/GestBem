@@ -35,26 +35,26 @@
             <h2>Estatísticas</h2> 
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-number">#{tipoBean.totalTipos}</div>
+                    <div class="stat-number">#{managerTipoProduto.carregarQuantidade(tipoProduto)}</div>
                     <div class="stat-label">Tipos Cadastrados</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">#{tipoBean.tipoMaisUsado.nome}</div>
+                    <div class="stat-number">#{managerTipoProduto.tipoMaisUsado()}</div>
                     <div class="stat-label">Tipo Mais Usado</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">#{tipoBean.totalBensPorTipo}</div>
+                    <div class="stat-number">#{managerTipoProduto.bensCategorizados(tipoProduto)}</div>
                     <div class="stat-label">Bens Categorizados</div>
                 </div>
             </div>
 
             <h:form id="formTipos">
-                <p:growl id="messages" showDetail="true" life="4000"/>
+                <p:growl id="messages" showDetail="false" life="4000"/>
 
                 <h2>Ações principais</h2> 
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="card-title">Tipos Cadastrados</h2>
+                        <h2 class="card-title">Cadastrar Tipo de Produto</h2>
                         <p:commandButton value="Novo Tipo" 
                                          icon="pi pi-plus" 
                                          styleClass="ui-button-success ui-button-lg"
@@ -149,12 +149,14 @@
                                          process="@this"
                                          styleClass="ui-button-secondary"/>
 
-                        <p:commandButton value="#{managerTipoProduto.tpProduto.id != null ? 'Atualizar' : 'Cadastrar'}" 
+                        <p:commandButton id="btnSalvar" value="#{managerTipoProduto.tpProduto.id != null ? 'Atualizar' : 'Cadastrar'}"
                                          action="#{managerTipoProduto.save()}"
                                          update="formTipos:tabelaTipos formTipos:messages @form"
                                          icon="pi pi-check"
                                          styleClass="ui-button-success"
-                                         oncomplete="if (!args.validationFailed) PF('dialogTipo').hide();"/>
+                                         oncomplete="if (!args.validationFailed) PF('dialogTipo').show();"/>
+
+                        <p:defaultCommand target="btnSalvar" />
 
                     </div>
                 </h:form>
@@ -165,7 +167,8 @@
                              header="Confirmar Exclusão" 
                              message="Tem certeza que deseja excluir este tipo? Todos os bens associados ficarão sem categoria."
                              icon="pi pi-exclamation-triangle"
-                             severity="warn">
+                             severity="warn"
+                             styleClass="centralizado">
 
                 <p:commandButton value="Sim, Excluir" 
                                  icon="pi pi-check"

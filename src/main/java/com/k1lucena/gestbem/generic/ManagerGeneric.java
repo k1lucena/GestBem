@@ -11,18 +11,33 @@ import java.util.Map;
  */
 public abstract class ManagerGeneric implements Serializable {
 
+    private String view;
+
     @PostConstruct
     public void init() {
         carregarParametros();
+        
+        if (isView()) {
+            carregar(this.view);
+            return;
+        }
+        
         instanciar();
     }
 
     public abstract void carregar(String param);
 
     public abstract void instanciar();
+    
+    public abstract String getUrlView();
 
     private void carregarParametros() {
         Map<String, String> params = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap();
+        this.view = params.get("view");
     }
 
+    public boolean isView() {
+        return this.view != null && !this.view.isEmpty();
+    }
+    
 }

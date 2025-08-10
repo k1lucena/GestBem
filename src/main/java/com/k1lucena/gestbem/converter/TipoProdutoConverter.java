@@ -16,7 +16,7 @@ import jakarta.inject.Named;
  */
 @Named
 @ApplicationScoped
-@FacesConverter(value = "autorConverter", managed = true)
+@FacesConverter(value = "tipoProdutoConverter", managed = true)
 public class TipoProdutoConverter implements Converter<TipoProduto> {
 
     @Inject
